@@ -1,7 +1,7 @@
 {
     "name": "fernandozocarato/portifolio",
     "type": "project",
-    "description": "Portfólio pessoal de Fernando Zocarato em Laravel e Blade.",
+    "description": "Portfólio pessoal de Fernando Lima Zocarato em Laravel e Blade.",
     "license": "MIT",
     "require": {
         "php": "^8.3",

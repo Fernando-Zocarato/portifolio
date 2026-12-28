@@ -2,7 +2,7 @@
 
 @section('content')
 @php
-    $name = $profile->name ?? 'Fernando Zocarato';
+    $name = $profile->name ?? 'Fernando Lima Zocarato';
     // Na versão publicada não há formulário: os links de contato ficam junto do texto.
     $linksOnly = $static ?? false;
     $links = array_filter([

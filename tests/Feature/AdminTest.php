@@ -47,7 +47,7 @@ class AdminTest extends TestCase
 
         $this->withSession(['admin_authenticated' => true])
             ->put('/admin/perfil', [
-                'name' => 'Fernando Zocarato',
+                'name' => 'Fernando Lima Zocarato',
                 'tagline' => 'Nova frase principal',
                 'about' => 'Novo texto completo sobre o perfil.',
                 'email' => 'fernando@example.com',

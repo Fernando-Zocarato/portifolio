@@ -1,4 +1,4 @@
-# Portfólio — Fernando Zocarato
+# Portfólio — Fernando Lima Zocarato
 
 Portfólio pessoal em Laravel 13, Blade e Tailwind CSS. O site fica neutro e cada projeto traz a própria cor e as próprias telas.
 

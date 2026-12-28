@@ -13,7 +13,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // firstOrCreate: rodar o seed de novo não apaga o que foi editado no painel.
-        Profile::query()->firstOrCreate(['name' => 'Fernando Zocarato'], [
+        Profile::query()->firstOrCreate(['name' => 'Fernando Lima Zocarato'], [
             'tagline' => 'Faço sistemas que alunos e professores usam todos os dias.',
             'about' => "Trabalho há mais de quatro anos no Centro Universitário Barão de Mauá, hoje como Desenvolvedor Full Stack II. Participo de todas as etapas, do levantamento do que precisa ser feito até colocar no ar e manter funcionando.\n\nTrabalho principalmente com PHP, Laravel e JavaScript, e também com Java e Spring Boot. Boa parte do meu tempo vai para integrar sistemas e deixar consultas ao banco mais rápidas.",
             'location' => 'Ribeirão Preto, SP',

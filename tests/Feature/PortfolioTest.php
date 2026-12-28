@@ -59,7 +59,7 @@ class PortfolioTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('Fernando Zocarato')
+            ->assertSee('Fernando Lima Zocarato')
             ->assertSee('Conecta')
             ->assertSee('/images/projetos/conecta/inicio-1440.webp')
             ->assertDontSee('Ver o código')
@@ -98,7 +98,7 @@ class PortfolioTest extends TestCase
 
     public function test_home_works_without_content(): void
     {
-        $this->get('/')->assertOk()->assertSee('Fernando Zocarato');
+        $this->get('/')->assertOk()->assertSee('Fernando Lima Zocarato');
     }
 
     public function test_contact_errors_are_shown_in_portuguese(): void
@@ -111,7 +111,7 @@ class PortfolioTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        $this->getJson('/api/profile')->assertOk()->assertJsonPath('name', 'Fernando Zocarato');
+        $this->getJson('/api/profile')->assertOk()->assertJsonPath('name', 'Fernando Lima Zocarato');
         $this->getJson('/api/skills')->assertOk()->assertJsonStructure([['name', 'category']]);
         $this->getJson('/api/projects')->assertOk()->assertJsonStructure([['id', 'title', 'technologies', 'isDemo']]);
         $this->getJson('/api/experiences')->assertOk()->assertJsonCount(3)->assertJsonPath('0.role', 'Desenvolvedor Full Stack II');
