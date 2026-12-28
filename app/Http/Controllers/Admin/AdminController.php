@@ -40,6 +40,8 @@ class AdminController extends Controller
             'email' => ['nullable', 'email', 'max:255'],
             'github' => ['nullable', 'url', 'max:255'],
             'linkedin' => ['nullable', 'url', 'max:255'],
+            'education' => ['nullable', 'string', 'max:255'],
+            'languages' => ['nullable', 'string', 'max:255'],
         ]);
 
         $profile = Profile::query()->first() ?? new Profile();

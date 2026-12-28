@@ -23,13 +23,21 @@ class PortfolioController extends Controller
         ]);
     }
 
+    /** Mesma página, com os textos de lang/en.json. */
+    public function english(): View
+    {
+        app()->setLocale('en');
+
+        return $this->index();
+    }
+
     public function contact(StoreContactRequest $request): RedirectResponse
     {
         ContactMessage::create([
-            ...$request->safe()->except('website'),
+            ...$request->safe()->except(['website', 'idioma']),
             'ip_address' => $request->ip(),
         ]);
 
-        return back()->with('success', 'Contato registrado com sucesso. Obrigado pela mensagem!');
+        return back()->with('success', __('Contato registrado com sucesso. Obrigado pela mensagem!'));
     }
 }

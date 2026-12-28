@@ -29,6 +29,16 @@ class Project extends Model
             : [];
     }
 
+    /** Tamanhos disponíveis da tela, para não baixar a imagem grande sem precisar. */
+    public function sizesFor(string $image): ?string
+    {
+        $medium = preg_replace('/\.webp$/', '-w1200.webp', $image);
+
+        return $medium !== $image && str_starts_with($image, '/') && is_file(public_path($medium))
+            ? "$medium 1200w, $image 2880w"
+            : null;
+    }
+
     /** Entre texto claro e escuro, usa o de maior contraste com a cor do projeto. */
     public function textColor(): string
     {

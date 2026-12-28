@@ -30,6 +30,29 @@ class PortfolioTest extends TestCase
         File::deleteDirectory($output);
     }
 
+    public function test_english_version_is_fully_translated(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $html = $this->get('/en')->assertOk()
+            ->assertSee('<html lang="en">', false)
+            ->assertSee('Full Stack Developer II')
+            ->assertSee('Feb 2026 to today')
+            ->assertSee('Open the project')
+            ->getContent();
+        $text = strip_tags(preg_replace('/<(script|style)\b.*?<\/\1>/s', '', $html));
+
+        // Só nomes próprios e o botão de voltar ao português continuam em português.
+        $text = str_replace(['Centro Universitário Barão de Mauá', 'Ribeirão Preto', 'Por Aí', 'Português'], '', html_entity_decode($text));
+        $this->assertDoesNotMatchRegularExpression('/[ãõçáéíóúâêô]/iu', $text);
+    }
+
+    public function test_contact_errors_follow_the_page_language(): void
+    {
+        $this->post('/contato', ['name' => 'Visitor', 'idioma' => 'en'])
+            ->assertSessionHasErrors(['email' => 'Fill in this field.']);
+    }
+
     public function test_home_renders_portfolio(): void
     {
         $this->seed(DatabaseSeeder::class);
@@ -39,10 +62,15 @@ class PortfolioTest extends TestCase
             ->assertSee('Fernando Zocarato')
             ->assertSee('Conecta')
             ->assertSee('/images/projetos/conecta/inicio-1440.webp')
-            ->assertSee('https://github.com/Fernando-Zocarato/eventos')
+            ->assertDontSee('Ver o código')
             ->assertSee('https://conecta-eventos.conecta-eventos.workers.dev')
             ->assertSee('https://por-ai-blog.conecta-eventos.workers.dev')
             ->assertSee('Wikimedia Commons')
+            ->assertSee('Desenvolvedor Full Stack II')
+            ->assertSee('Área do Professor')
+            ->assertSee('Ciência da Computação')
+            ->assertSee('linkedin.com/in/fernando-zocarato-5a258122a')
+            ->assertDontSee('@gmail.com')
             ->assertSee('Projeto demonstrativo');
     }
 
@@ -86,6 +114,6 @@ class PortfolioTest extends TestCase
         $this->getJson('/api/profile')->assertOk()->assertJsonPath('name', 'Fernando Zocarato');
         $this->getJson('/api/skills')->assertOk()->assertJsonStructure([['name', 'category']]);
         $this->getJson('/api/projects')->assertOk()->assertJsonStructure([['id', 'title', 'technologies', 'isDemo']]);
-        $this->getJson('/api/experiences')->assertOk()->assertExactJson([]);
+        $this->getJson('/api/experiences')->assertOk()->assertJsonCount(3)->assertJsonPath('0.role', 'Desenvolvedor Full Stack II');
     }
 }

@@ -10,7 +10,8 @@ Portfólio pessoal em Laravel 13, Blade e Tailwind CSS. O site fica neutro e cad
 - Área administrativa exclusiva em `/admin`, sem cadastro público
 - Formulário com CSRF, validação, honeypot, rate limit e persistência
 - API JSON em `/api/profile`, `/api/skills`, `/api/projects`, `/api/experiences` e `/api/contact`
-- Seed sem experiências profissionais ou links inventados
+- Seed com dados reais do currículo, sem e-mail nem telefone
+- Página em português e em inglês (`/en`)
 - Testes Feature
 
 ## Instalação
@@ -59,6 +60,10 @@ Para desenvolvimento dos assets:
 ```bash
 npm run dev
 ```
+
+## Versão em inglês
+
+Os textos ficam em `lang/en.json`, com o texto em português como chave. Se um texto mudar no painel ou no seed, atualize a chave correspondente; sem tradução, ele aparece em português.
 
 ## Telas dos projetos
 

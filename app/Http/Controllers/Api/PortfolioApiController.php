@@ -16,7 +16,7 @@ class PortfolioApiController extends Controller
         $profile = Profile::query()->firstOrFail();
 
         return response()->json($profile->only([
-            'name', 'tagline', 'about', 'location', 'email', 'github', 'linkedin',
+            'name', 'tagline', 'about', 'location', 'email', 'github', 'linkedin', 'education', 'languages',
         ]));
     }
 

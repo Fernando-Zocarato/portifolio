@@ -21,10 +21,14 @@ class ExportSite extends Command
         URL::forceRootUrl($url);
         URL::forceScheme(parse_url($url, PHP_URL_SCHEME));
         $html = $portfolio->index()->with('static', true)->render();
+        $locale = app()->getLocale();
+        $english = $portfolio->english()->with('static', true)->render();
+        app()->setLocale($locale);
 
         File::deleteDirectory($output);
         File::ensureDirectoryExists($output);
         File::put("$output/index.html", $html);
+        File::put("$output/en.html", $english);
         File::copyDirectory(public_path('build'), "$output/build");
         File::copyDirectory(public_path('images'), "$output/images");
         File::copy(public_path('favicon.svg'), "$output/favicon.svg");

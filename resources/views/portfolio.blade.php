@@ -3,119 +3,134 @@
 @section('content')
 @php
     $name = $profile->name ?? 'Fernando Zocarato';
+    // Na versão publicada não há formulário: os links de contato ficam junto do texto.
+    $linksOnly = $static ?? false;
+    $links = array_filter([
+        $profile?->email => $profile?->email ? 'mailto:'.$profile->email : null,
+        'LinkedIn' => $profile?->linkedin,
+        'GitHub' => $profile?->github,
+    ]);
+    // Projetos com imagens ganham destaque; os sistemas internos entram junto da experiência.
+    [$featured, $systems] = $projects->partition(fn ($project) => $project->screens() !== []);
     $nav = array_filter([
-        'projetos' => $projects->isNotEmpty() ? 'Projetos' : null,
         'sobre' => 'Sobre',
         'experiencia' => $experiences->isNotEmpty() ? 'Experiência' : null,
+        'projetos' => $featured->isNotEmpty() ? 'Projetos' : null,
         'contato' => 'Contato',
     ]);
+    $english = app()->isLocale('en');
     $groups = ['backend' => 'Servidor', 'frontend' => 'Interface', 'database' => 'Banco de dados', 'tools' => 'Ferramentas'];
 @endphp
 
-<header class="site-header wrap">
-    <a href="#inicio" class="site-name">{{ $name }}</a>
-    <nav aria-label="Navegação principal">
-        @foreach($nav as $id => $label)<a class="nav-link" href="#{{ $id }}">{{ $label }}</a>@endforeach
-    </nav>
-    <button id="theme-toggle" class="ui-icon-button" type="button" aria-label="Alternar tema claro e escuro"><i data-lucide="moon" class="h-5 w-5 dark:hidden"></i><i data-lucide="sun" class="hidden h-5 w-5 dark:block"></i></button>
-</header>
-
-<main>
-    <section id="inicio" class="intro wrap">
-        <h1>{{ $name }}</h1>
+<div class="page wrap">
+    <header class="side">
         <div>
-            <p>{{ $profile->tagline ?? '' }}</p>
-            @if(($static ?? false) && ! $profile?->email && ! $profile?->linkedin && $profile?->github)
-                <a class="ui-button ui-button-primary ui-button-lg" href="{{ $profile->github }}" target="_blank" rel="noopener noreferrer">Ver meu GitHub</a>
-            @else
-                <a class="ui-button ui-button-primary ui-button-lg" href="#contato">Entrar em contato</a>
-            @endif
+            <h1>{{ $name }}</h1>
+            <p class="side-role">{{ __('Desenvolvedor full stack') }}</p>
+            @if($profile?->location)<p class="side-place">{{ __($profile->location) }}</p>@endif
+            <ul class="profile-links">@foreach($links as $label => $href)<li><a href="{{ $href }}" @if(! str_starts_with($href, 'mailto:')) target="_blank" rel="noopener noreferrer" @endif>{{ $label }}</a></li>@endforeach</ul>
         </div>
-    </section>
+        <div class="side-menu">
+            <nav aria-label="{{ __('Navegação principal') }}">@foreach($nav as $id => $label)<a href="#{{ $id }}">{{ __($label) }}</a>@endforeach</nav>
+            <a class="side-option" href="{{ $english ? url('/') : url('/en') }}" lang="{{ $english ? 'pt-BR' : 'en' }}" hreflang="{{ $english ? 'pt-BR' : 'en' }}"><i data-lucide="languages" class="h-4 w-4"></i>{{ $english ? 'Português' : 'English' }}</a>
+            <button id="theme-toggle" class="theme-toggle side-option" type="button"><span class="dark:hidden"><i data-lucide="moon" class="h-4 w-4"></i>{{ __('Tema escuro') }}</span><span class="hidden dark:inline-flex"><i data-lucide="sun" class="h-4 w-4"></i>{{ __('Tema claro') }}</span></button>
+        </div>
+    </header>
 
-    <section id="projetos" aria-label="Projetos">
-        @foreach($projects as $project)
-            @php($screens = $project->screens())
-            <article class="project" style="--project: {{ $project->color ?? '#2c3135' }}; --on-project: {{ $project->textColor() }}; --project-shade: {{ $project->textColor() === '#ffffff' ? '#000000' : '#ffffff' }}">
-                <div class="project-head">
-                    <h2>{{ $project->title }}</h2>
-                    <div class="project-links">
-                        @if($project->demo_url)<a class="project-link is-main" href="{{ $project->demo_url }}" target="_blank" rel="noopener noreferrer">Abrir o projeto<i data-lucide="external-link" class="h-4 w-4"></i></a>@endif
-                        @if($project->code_url)<a class="project-link @if(! $project->demo_url) is-main @endif" href="{{ $project->code_url }}" target="_blank" rel="noopener noreferrer">Ver o código<i data-lucide="external-link" class="h-4 w-4"></i></a>@endif
-                    </div>
-                </div>
-                @if($screens)
-                    <div class="showcase" data-showcase>
-                        <div class="stage">
-                            @foreach($screens as $screen)
-                                <figure class="screen @if($loop->first) is-active @endif" @if(! $loop->first) aria-hidden="true" @endif>
-                                    @if($screen['mobile'] ?? null)<picture><source media="(max-width: 640px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img class="screen-wide" src="{{ $screen['image'] }}" alt="{{ $project->title }}: {{ $screen['label'] }}" width="1440" height="900" @if(! $loop->parent->first || ! $loop->first) loading="lazy" @endif></picture>@else<img class="screen-wide" src="{{ $screen['image'] }}" alt="{{ $project->title }}: {{ $screen['label'] }}" width="1440" height="900" @if(! $loop->parent->first || ! $loop->first) loading="lazy" @endif>@endif
-                                    @if($screen['mobile'] ?? null)<img class="screen-phone" src="{{ $screen['mobile'] }}" alt="{{ $project->title }} no celular: {{ $screen['label'] }}" width="390" height="844" @if(! $loop->first) loading="lazy" @endif>@endif
-                                </figure>
-                            @endforeach
-                        </div>
-                        @if(count($screens) > 1)
-                            <div class="screen-tabs" role="group" aria-label="Telas do projeto {{ $project->title }}">
-                                @foreach($screens as $screen)<button type="button" aria-pressed="{{ $loop->first ? 'true' : 'false' }}">{{ $screen['label'] }}</button>@endforeach
-                            </div>
-                        @endif
-                    </div>
-                @endif
-                <div class="project-text">
-                    <p class="project-summary">{{ $project->summary }}</p>
-                    <p>Feito com {{ collect($project->technologies)->join(', ', ' e ') }}.@if($project->is_demo) Projeto demonstrativo, com dados fictícios.@endif @if($project->note){{ $project->note }}@endif</p>
-                </div>
-            </article>
-        @endforeach
-    </section>
-
-    <section id="sobre" class="about wrap">
-        <h2>Sobre</h2>
-        <div class="about-text">@foreach(preg_split('/\R{2,}/', trim($profile->about ?? '')) as $paragraph)<p>{{ $paragraph }}</p>@endforeach</div>
-        @if($skills->isNotEmpty())
-            <dl class="skills">
-                @foreach($skills->groupBy('category') as $category => $items)
-                    <div><dt>{{ $groups[$category] ?? ($category ?: 'Outras') }}</dt><dd>{{ $items->pluck('name')->join(', ') }}</dd></div>
-                @endforeach
+    <main>
+        <section id="sobre" class="about">
+            <h2 class="lead">{{ __($profile->tagline ?? 'Sobre') }}</h2>
+            <div class="about-text">@foreach(preg_split('/\R{2,}/', trim($profile->about ?? '')) as $paragraph)<p>{{ __($paragraph) }}</p>@endforeach</div>
+            <dl class="facts">
+                @foreach(array_filter(['Formação' => $profile?->education, 'Idiomas' => $profile?->languages]) as $label => $value)<div><dt>{{ __($label) }}</dt><dd>{{ __($value) }}</dd></div>@endforeach
+                @foreach($skills->groupBy('category') as $category => $items)<div><dt>{{ __($groups[$category] ?? ($category ?: 'Outras')) }}</dt><dd>{{ $items->pluck('name')->join(', ') }}</dd></div>@endforeach
             </dl>
-        @endif
-    </section>
-
-    @if($experiences->isNotEmpty())
-        <section id="experiencia" class="about wrap">
-            <h2>Experiência</h2>
-            <ol class="jobs">
-                @foreach($experiences as $experience)
-                    <li><p>{{ $experience->start_date->format('m/Y') }} a {{ $experience->end_date?->format('m/Y') ?? 'hoje' }}</p><div><h3>{{ $experience->role }}, {{ $experience->company }}</h3><p>{{ $experience->description }}</p></div></li>
-                @endforeach
-            </ol>
         </section>
-    @endif
 
-    <section id="contato" @class(['contact wrap', 'is-links' => $static ?? false])>
-        <div>
-            <h2>Contato</h2>
-            @unless($static ?? false)<p>Conte o que você precisa.</p>@endunless
-            <ul>
-                @if($profile?->email)<li><a href="mailto:{{ $profile->email }}">{{ $profile->email }}</a></li>@endif
-                @if($profile?->github)<li><a href="{{ $profile->github }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>@endif
-                @if($profile?->linkedin)<li><a href="{{ $profile->linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>@endif
-            </ul>
-        </div>
-        @unless($static ?? false)
-        <form action="{{ route('contact.store') }}#contato" method="post">@csrf
-            <input class="hidden" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-            @if(session('success'))<p class="form-note" role="status">{{ session('success') }}</p>@endif
-            @if($errors->any())<p class="form-note is-error" role="alert">A mensagem não foi enviada. Confira os campos marcados.</p>@endif
-            @foreach([['name', 'Nome', 'text', 'name'], ['email', 'E-mail', 'email', 'email'], ['subject', 'Assunto', 'text', 'off']] as [$field, $label, $type, $autocomplete])
-                <label @class(['span-2' => $field === 'subject'])>{{ $label }}<input class="ui-input" type="{{ $type }}" name="{{ $field }}" value="{{ old($field) }}" autocomplete="{{ $autocomplete }}" required @error($field) aria-invalid="true" @enderror>@error($field)<span class="field-error">{{ $message }}</span>@enderror</label>
-            @endforeach
-            <label class="span-2">Mensagem<textarea class="ui-input" name="message" rows="6" required @error('message') aria-invalid="true" @enderror>{{ old('message') }}</textarea>@error('message')<span class="field-error">{{ $message }}</span>@enderror</label>
-            <button class="ui-button ui-button-primary ui-button-lg" type="submit">Enviar mensagem</button>
-        </form>
-        @endunless
-    </section>
-</main>
+        @if($experiences->isNotEmpty())
+            <section id="experiencia" class="work">
+                <h2>{{ __('Experiência') }}</h2>
+                @foreach($experiences->groupBy('company') as $company => $jobs)
+                    <p class="work-place">{{ $company }}</p>
+                    <ol class="jobs">
+                        @foreach($jobs as $job)
+                            <li>
+                                <p class="job-date">{{ $job->start_date->locale(app()->getLocale())->translatedFormat('M Y') }} {{ $english ? 'to' : 'a' }} {{ $job->end_date?->locale(app()->getLocale())->translatedFormat('M Y') ?? ($english ? 'today' : 'hoje') }}</p>
+                                <div><h3>{{ __($job->role) }}</h3><p>{{ __($job->description) }}</p></div>
+                            </li>
+                        @endforeach
+                    </ol>
+                @endforeach
+                @if($systems->isNotEmpty())
+                    <p class="work-place">{{ __('Sistemas em que trabalho') }}</p>
+                    <ul class="jobs">
+                        @foreach($systems as $system)<li><h3>{{ __($system->title) }}</h3><p>{{ __($system->summary) }}</p></li>@endforeach
+                    </ul>
+                @endif
+            </section>
+        @endif
 
-<footer class="site-footer wrap"><p>© {{ now()->year }} {{ $name }}</p><a href="#inicio">Voltar ao topo</a></footer>
+        @if($featured->isNotEmpty())
+            {{-- Com espaço na tela, a seção fica parada e a rolagem troca os projetos (resources/js/app.js). --}}
+            <section id="projetos" class="projects" style="--count: {{ $featured->count() }}">
+                <div class="projects-view">
+                    <div class="projects-head">
+                        <h2>{{ __('Projetos') }}</h2>
+                        @if($featured->count() > 1)<div class="project-picker" role="group" aria-label="{{ __('Escolher projeto') }}">@foreach($featured as $project)<button type="button" aria-pressed="{{ $loop->first ? 'true' : 'false' }}">{{ __($project->title) }}</button>@endforeach</div>@endif
+                    </div>
+                    <div class="deck">
+                        @foreach($featured as $project)
+                            @php($screens = $project->screens())
+                            <article @class(['project', 'is-current' => $loop->first]) data-showcase style="--project: {{ $project->color ?? '#2c3135' }}">
+                                <div class="stage">
+                                @foreach($screens as $screen)
+                                    <figure class="screen @if($loop->first) is-active @endif" @if(! $loop->first) aria-hidden="true" @endif>
+                                        @if($screen['mobile'] ?? null)<picture><source media="(max-width: 640px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img class="screen-wide" src="{{ $screen['image'] }}" @if($set = $project->sizesFor($screen['image'])) srcset="{{ $set }}" sizes="(max-width: 999px) 80vw, 54vw" @endif alt="{{ __($project->title) }}: {{ __($screen['label']) }}" width="1440" height="900" @if(! $loop->parent->first || ! $loop->first) loading="lazy" @endif></picture>@else<img class="screen-wide" src="{{ $screen['image'] }}" @if($set = $project->sizesFor($screen['image'])) srcset="{{ $set }}" sizes="(max-width: 999px) 80vw, 54vw" @endif alt="{{ __($project->title) }}: {{ __($screen['label']) }}" width="1440" height="900" @if(! $loop->parent->first || ! $loop->first) loading="lazy" @endif>@endif
+                                        @if($screen['mobile'] ?? null)<img class="screen-phone" src="{{ $screen['mobile'] }}" alt="{{ __($project->title) }} {{ __('no celular') }}: {{ __($screen['label']) }}" width="390" height="844" @if(! $loop->first) loading="lazy" @endif>@endif
+                                    </figure>
+                                @endforeach
+                                </div>
+                                <div class="project-text">
+                                    @if(count($screens) > 1)
+                                        <div class="screen-tabs" role="group" aria-label="{{ __('Telas do projeto') }} {{ __($project->title) }}">
+                                            @foreach($screens as $screen)<button type="button" aria-pressed="{{ $loop->first ? 'true' : 'false' }}">{{ __($screen['label']) }}</button>@endforeach
+                                        </div>
+                                    @endif
+                                    <h3>{{ __($project->title) }}</h3>
+                                    <p class="project-summary">{{ __($project->summary) }}</p>
+                                    <p class="project-note">{{ __('Feito com') }} {{ collect($project->technologies)->join(', ', $english ? ' and ' : ' e ') }}.@if($project->is_demo) {{ __('Projeto demonstrativo, com dados fictícios.') }}@endif @if($project->note){{ __($project->note) }}@endif</p>
+                                    <div class="project-links">
+                                        @if($project->demo_url)<a class="ui-button ui-button-primary" href="{{ $project->demo_url }}" target="_blank" rel="noopener noreferrer">{{ __('Abrir o projeto') }}<i data-lucide="external-link" class="h-4 w-4"></i></a>@endif
+                                        @if($project->code_url)<a class="ui-button ui-button-outline" href="{{ $project->code_url }}" target="_blank" rel="noopener noreferrer">{{ __('Ver o código') }}<i data-lucide="external-link" class="h-4 w-4"></i></a>@endif
+                                    </div>
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+                </div>
+            </section>
+        @endif
+
+        <section id="contato" class="contact">
+            <h2>{{ __('Contato') }}</h2>
+            <p>{{ __($linksOnly ? 'Para falar de trabalho ou de um projeto, me chame por aqui.' : 'Conte o que você precisa.') }}</p>
+            <ul class="profile-links">@foreach($links as $label => $href)<li><a href="{{ $href }}" @if(! str_starts_with($href, 'mailto:')) target="_blank" rel="noopener noreferrer" @endif>{{ $label }}</a></li>@endforeach</ul>
+            @unless($linksOnly)
+            <form action="{{ route('contact.store') }}#contato" method="post">@csrf
+                <input type="hidden" name="idioma" value="{{ app()->getLocale() }}">
+                <input class="hidden" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                @if(session('success'))<p class="form-note" role="status">{{ session('success') }}</p>@endif
+                @if($errors->any())<p class="form-note is-error" role="alert">{{ __('A mensagem não foi enviada. Confira os campos marcados.') }}</p>@endif
+                @foreach([['name', 'Nome', 'text', 'name'], ['email', 'E-mail', 'email', 'email'], ['subject', 'Assunto', 'text', 'off']] as [$field, $label, $type, $autocomplete])
+                    <label @class(['span-2' => $field === 'subject'])>{{ __($label) }}<input class="ui-input" type="{{ $type }}" name="{{ $field }}" value="{{ old($field) }}" autocomplete="{{ $autocomplete }}" required @error($field) aria-invalid="true" @enderror>@error($field)<span class="field-error">{{ $message }}</span>@enderror</label>
+                @endforeach
+                <label class="span-2">{{ __('Mensagem') }}<textarea class="ui-input" name="message" rows="6" required @error('message') aria-invalid="true" @enderror>{{ old('message') }}</textarea>@error('message')<span class="field-error">{{ $message }}</span>@enderror</label>
+                <button class="ui-button ui-button-primary ui-button-lg" type="submit">{{ __('Enviar mensagem') }}</button>
+            </form>
+            @endunless
+        </section>
+
+        <footer class="site-footer"><p>© {{ now()->year }} {{ $name }}</p><a href="#">{{ __('Voltar ao topo') }}</a></footer>
+    </main>
+</div>
 @endsection

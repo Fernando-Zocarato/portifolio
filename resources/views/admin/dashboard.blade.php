@@ -54,6 +54,8 @@
             <label class="admin-label">E-mail público<input class="{{ $field }}" type="email" name="email" value="{{ old('email', $profile->email) }}"></label>
             <label class="admin-label">GitHub (URL completa)<input class="{{ $field }}" type="url" name="github" value="{{ old('github', $profile->github) }}"></label>
             <label class="admin-label">LinkedIn (URL completa)<input class="{{ $field }}" type="url" name="linkedin" value="{{ old('linkedin', $profile->linkedin) }}"></label>
+            <label class="admin-label">Formação<input class="{{ $field }}" name="education" value="{{ old('education', $profile->education) }}"></label>
+            <label class="admin-label">Idiomas<input class="{{ $field }}" name="languages" value="{{ old('languages', $profile->languages) }}"></label>
             <div class="flex items-end sm:justify-end"><button class="ui-button ui-button-primary" type="submit"><i data-lucide="save" class="h-4 w-4"></i>Salvar perfil</button></div>
         </form>
     </section>

@@ -11,6 +11,14 @@ class StoreContactRequest extends FormRequest
         return true;
     }
 
+    /** As mensagens seguem o idioma da página de onde veio o formulário. */
+    protected function prepareForValidation(): void
+    {
+        if ($this->input('idioma') === 'en') {
+            app()->setLocale('en');
+        }
+    }
+
     public function rules(): array
     {
         return [
@@ -25,10 +33,10 @@ class StoreContactRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'required' => 'Preencha este campo.',
-            'email.email' => 'Confira o e-mail. Exemplo: nome@exemplo.com.',
-            'message.min' => 'Escreva pelo menos 10 caracteres.',
-            'max' => 'O texto passou do limite de :max caracteres.',
+            'required' => __('Preencha este campo.'),
+            'email.email' => __('Confira o e-mail. Exemplo: nome@exemplo.com.'),
+            'message.min' => __('Escreva pelo menos 10 caracteres.'),
+            'max' => __('O texto passou do limite de :max caracteres.'),
         ];
     }
 }
