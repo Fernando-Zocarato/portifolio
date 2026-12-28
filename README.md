@@ -1,6 +1,6 @@
 # Portfólio — Fernando Zocarato
 
-Aplicação Laravel 10 compatível com PHP 8.1. O frontend foi reconstruído em Blade + Tailwind CSS, sem React/TanStack, mantendo a identidade visual criada no Lovable.
+Portfólio pessoal em Laravel 13, Blade e Tailwind CSS. O site fica neutro e cada projeto traz a própria cor e as próprias telas.
 
 ## Recursos
 
@@ -15,13 +15,14 @@ Aplicação Laravel 10 compatível com PHP 8.1. O frontend foi reconstruído em 
 
 ## Instalação
 
-Requisitos: PHP 8.1 ou superior, Composer 2 e Node.js 18+. O projeto usa SQLite por padrão, armazenado em `database/database.sqlite`.
+Requisitos: PHP 8.3 ou superior, Composer 2 e Node.js 20+. O projeto usa SQLite por padrão, em `database/database.sqlite` (arquivo local, fora do repositório porque guarda as mensagens recebidas).
 
 ```bash
 cp .env.example .env
 composer install
 npm install
 php artisan key:generate
+php -r "touch('database/database.sqlite');"
 php artisan migrate --seed
 npm run build
 php artisan serve
@@ -59,6 +60,10 @@ Para desenvolvimento dos assets:
 npm run dev
 ```
 
+## Telas dos projetos
+
+As imagens ficam em `public/images/projetos`. No painel, o campo “Telas” recebe uma por linha: `nome | imagem | imagem no celular`. O campo “Cor do projeto” pinta a faixa dele na página; o texto fica claro ou escuro conforme a cor.
+
 ## Banco de dados
 
 SQLite é o padrão e mantém o banco dentro do próprio projeto. A configuração esperada no `.env` é:
@@ -82,4 +87,3 @@ docker compose up -d --build
 docker compose exec app php artisan migrate --seed
 ```
 
-> Este ambiente de geração não possuía PHP ou Composer. Execute localmente os comandos de instalação, migração e testes acima.

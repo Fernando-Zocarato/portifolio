@@ -15,7 +15,7 @@
         "vite": "^6.0.1"
     },
     "dependencies": {
-        "@fontsource-variable/inter": "5.2.8",
+        "@fontsource-variable/schibsted-grotesk": "^6.0.1",
         "lucide": "1.27.0"
     }
 }

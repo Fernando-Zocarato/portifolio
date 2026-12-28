@@ -21,4 +21,14 @@ class StoreContactRequest extends FormRequest
             'website' => ['nullable', 'max:0'],
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'required' => 'Preencha este campo.',
+            'email.email' => 'Confira o e-mail. Exemplo: nome@exemplo.com.',
+            'message.min' => 'Escreva pelo menos 10 caracteres.',
+            'max' => 'O texto passou do limite de :max caracteres.',
+        ];
+    }
 }

@@ -10,11 +10,15 @@ use App\Models\Project;
 use App\Models\Skill;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class AdminController extends Controller
 {
+    /** Endereço completo ou caminho dentro da pasta public. */
+    private const IMAGE = 'regex:~^(https?://|/(?!/))\S+$~';
+
     public function index(): View
     {
         return view('admin.dashboard', [
@@ -131,7 +135,9 @@ class AdminController extends Controller
             'technologies' => ['required', 'string', 'max:1000'],
             'demo_url' => ['nullable', 'url', 'max:255'],
             'code_url' => ['nullable', 'url', 'max:255'],
-            'image_url' => ['nullable', 'url', 'max:255'],
+            'image_url' => ['nullable', 'string', 'max:255', self::IMAGE],
+            'color' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            'gallery' => ['nullable', 'string', 'max:4000'],
             'is_demo' => ['nullable', 'boolean'],
             'sort_order' => ['required', 'integer', 'min:0', 'max:9999'],
         ]);
@@ -143,8 +149,36 @@ class AdminController extends Controller
             ->values()
             ->all();
         $data['is_demo'] = $request->boolean('is_demo');
+        $data['gallery'] = $this->parseGallery($data['gallery'] ?? null);
 
         return $data;
+    }
+
+    /** Cada linha: rótulo | imagem | imagem no celular (opcional). */
+    private function parseGallery(?string $text): ?array
+    {
+        $screens = collect(preg_split('/\R/', (string) $text))
+            ->map(fn (string $line) => array_map('trim', explode('|', $line)))
+            ->filter(fn (array $parts) => $parts !== [''])
+            ->map(fn (array $parts) => [
+                'label' => $parts[0],
+                'image' => $parts[1] ?? '',
+                'mobile' => ($parts[2] ?? '') ?: null,
+            ])
+            ->values()
+            ->all();
+
+        Validator::make(['gallery' => $screens], [
+            'gallery.*.label' => ['required', 'max:60'],
+            'gallery.*.image' => ['required', self::IMAGE],
+            'gallery.*.mobile' => ['nullable', self::IMAGE],
+        ], [], [
+            'gallery.*.label' => 'nome da tela',
+            'gallery.*.image' => 'imagem da tela',
+            'gallery.*.mobile' => 'imagem no celular',
+        ])->validate();
+
+        return $screens ?: null;
     }
 
     private function validateExperience(Request $request): array

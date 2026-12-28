@@ -28,7 +28,7 @@ export default {
                 ring: 'var(--ring)',
             },
             fontFamily: {
-                sans: ['Inter', ...defaultTheme.fontFamily.sans],
+                sans: ['"Schibsted Grotesk Variable"', ...defaultTheme.fontFamily.sans],
             },
         },
     },

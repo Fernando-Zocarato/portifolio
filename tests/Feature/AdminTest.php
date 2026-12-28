@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Profile;
+use App\Models\Project;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -55,5 +56,26 @@ class AdminTest extends TestCase
             ->assertSessionHas('admin_success');
 
         $this->assertSame('Nova frase principal', Profile::query()->first()->tagline);
+    }
+
+    public function test_admin_can_save_project_screens(): void
+    {
+        $project = [
+            'title' => 'Projeto', 'summary' => 'Resumo do projeto.', 'technologies' => 'PHP, Vue',
+            'color' => '#f2c14e', 'sort_order' => 1,
+            'gallery' => "Início | /images/a.webp | /images/b.webp\nPainel | https://example.com/c.webp",
+        ];
+        $this->withSession(['admin_authenticated' => true]);
+
+        $this->post('/admin/projetos', $project)->assertSessionHasNoErrors();
+
+        $saved = Project::query()->sole();
+        $this->assertCount(2, $saved->screens());
+        $this->assertNull($saved->screens()[1]['mobile']);
+        $this->assertSame('#14171a', $saved->textColor());
+
+        $this->post('/admin/projetos', [...$project, '_form' => 'project-new', 'gallery' => 'Início | javascript:alert(1)'])
+            ->assertSessionHasErrors();
+        $this->get('/admin')->assertOk()->assertSee('/images/a.webp')->assertSee('javascript:alert(1)');
     }
 }
