@@ -95,3 +95,13 @@ O projeto "Por Aí" aparece no portfólio com uma cópia só de leitura, sem pai
 node scripts/exportar-demo-blog.mjs http://blog-viagens.test ../blog-viagens/public https://por-ai-blog.conecta-eventos.workers.dev storage/app/demo-blog
 npx wrangler@4 deploy -c scripts/demo-blog.jsonc
 ```
+
+## Publicar o portfólio
+
+A versão publicada é estática: sem painel e sem formulário. Edite no painel do computador e depois rode:
+
+```
+npm run build
+php artisan portfolio:exportar https://fernando-zocarato.conecta-eventos.workers.dev
+npx wrangler@4 deploy
+```

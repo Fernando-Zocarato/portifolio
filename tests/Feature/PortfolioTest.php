@@ -6,11 +6,29 @@ use App\Models\ContactMessage;
 use App\Models\Project;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\File;
 use Tests\TestCase;
 
 class PortfolioTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_static_site_has_no_form_or_local_address(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $output = storage_path('framework/testing/site');
+
+        $this->artisan('portfolio:exportar', ['url' => 'https://exemplo.test', '--saida' => $output])->assertSuccessful();
+
+        $html = file_get_contents("$output/index.html");
+        $this->assertStringContainsString('Conecta', $html);
+        $this->assertStringContainsString('https://exemplo.test/images/', $html);
+        $this->assertStringNotContainsString('<form', $html);
+        $this->assertStringNotContainsString('_token', $html);
+        $this->assertStringNotContainsString('localhost', $html);
+        $this->assertFileExists("$output/images/projetos/por-ai/mapa-390.webp");
+        File::deleteDirectory($output);
+    }
 
     public function test_home_renders_portfolio(): void
     {

@@ -25,7 +25,11 @@
         <h1>{{ $name }}</h1>
         <div>
             <p>{{ $profile->tagline ?? '' }}</p>
-            <a class="ui-button ui-button-primary ui-button-lg" href="#contato">Entrar em contato</a>
+            @if(($static ?? false) && ! $profile?->email && ! $profile?->linkedin && $profile?->github)
+                <a class="ui-button ui-button-primary ui-button-lg" href="{{ $profile->github }}" target="_blank" rel="noopener noreferrer">Ver meu GitHub</a>
+            @else
+                <a class="ui-button ui-button-primary ui-button-lg" href="#contato">Entrar em contato</a>
+            @endif
         </div>
     </section>
 
@@ -88,16 +92,17 @@
         </section>
     @endif
 
-    <section id="contato" class="contact wrap">
+    <section id="contato" @class(['contact wrap', 'is-links' => $static ?? false])>
         <div>
             <h2>Contato</h2>
-            <p>Conte o que você precisa.</p>
+            @unless($static ?? false)<p>Conte o que você precisa.</p>@endunless
             <ul>
                 @if($profile?->email)<li><a href="mailto:{{ $profile->email }}">{{ $profile->email }}</a></li>@endif
                 @if($profile?->github)<li><a href="{{ $profile->github }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>@endif
                 @if($profile?->linkedin)<li><a href="{{ $profile->linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>@endif
             </ul>
         </div>
+        @unless($static ?? false)
         <form action="{{ route('contact.store') }}#contato" method="post">@csrf
             <input class="hidden" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
             @if(session('success'))<p class="form-note" role="status">{{ session('success') }}</p>@endif
@@ -108,6 +113,7 @@
             <label class="span-2">Mensagem<textarea class="ui-input" name="message" rows="6" required @error('message') aria-invalid="true" @enderror>{{ old('message') }}</textarea>@error('message')<span class="field-error">{{ $message }}</span>@enderror</label>
             <button class="ui-button ui-button-primary ui-button-lg" type="submit">Enviar mensagem</button>
         </form>
+        @endunless
     </section>
 </main>
 

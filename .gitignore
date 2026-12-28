@@ -27,3 +27,5 @@ yarn-error.log
 /storage/app/demo-blog
 /.wrangler
 /scripts/.wrangler
+/storage/app/site
+/storage/framework/testing

@@ -1,0 +1,8 @@
+{
+  // Publica o portfólio como site estático, gerado por `php artisan portfolio:exportar`.
+  "name": "fernando-zocarato",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./storage/app/site" },
+  "workers_dev": true,
+  "preview_urls": false
+}

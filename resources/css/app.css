@@ -132,6 +132,9 @@
 .contact ul { margin-top: 18px; }
 .contact li a, .site-footer a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
 .contact li a:hover, .site-footer a:hover { text-decoration-thickness: 2px; }
+.contact.is-links { grid-template-columns: minmax(0, 1fr); }
+.contact.is-links > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 18px 40px; }
+.contact.is-links ul { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 0; font-size: clamp(1.2rem, 1.8vw, 1.6rem); }
 .contact form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .contact label { font-weight: 600; }
 .contact form button { justify-self: start; }
