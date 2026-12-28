@@ -23,3 +23,7 @@ yarn-error.log
 /database/*.sqlite-*
 .env.*
 !.env.example
+
+/storage/app/demo-blog
+/.wrangler
+/scripts/.wrangler

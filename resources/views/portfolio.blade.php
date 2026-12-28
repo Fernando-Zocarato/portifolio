@@ -59,7 +59,7 @@
                 @endif
                 <div class="project-text">
                     <p class="project-summary">{{ $project->summary }}</p>
-                    <p>Feito com {{ collect($project->technologies)->join(', ', ' e ') }}.@if($project->is_demo) Projeto demonstrativo, com dados fictícios.@endif</p>
+                    <p>Feito com {{ collect($project->technologies)->join(', ', ' e ') }}.@if($project->is_demo) Projeto demonstrativo, com dados fictícios.@endif @if($project->note){{ $project->note }}@endif</p>
                 </div>
             </article>
         @endforeach

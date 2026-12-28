@@ -8,7 +8,7 @@ class Project extends Model
 {
     protected $fillable = [
         'title', 'summary', 'technologies', 'demo_url', 'code_url',
-        'image_url', 'is_demo', 'sort_order', 'color', 'gallery',
+        'image_url', 'is_demo', 'sort_order', 'color', 'gallery', 'note',
     ];
 
     protected $casts = [

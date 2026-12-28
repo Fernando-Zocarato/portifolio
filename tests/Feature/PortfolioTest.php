@@ -22,6 +22,9 @@ class PortfolioTest extends TestCase
             ->assertSee('Conecta')
             ->assertSee('/images/projetos/conecta/inicio-1440.webp')
             ->assertSee('https://github.com/Fernando-Zocarato/eventos')
+            ->assertSee('https://conecta-eventos.conecta-eventos.workers.dev')
+            ->assertSee('https://por-ai-blog.conecta-eventos.workers.dev')
+            ->assertSee('Wikimedia Commons')
             ->assertSee('Projeto demonstrativo');
     }
 

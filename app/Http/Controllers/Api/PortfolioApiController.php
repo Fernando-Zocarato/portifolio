@@ -38,6 +38,7 @@ class PortfolioApiController extends Controller
             'codeUrl' => $project->code_url,
             'imageUrl' => $project->image_url,
             'isDemo' => $project->is_demo,
+            'note' => $project->note,
             'screens' => $project->screens(),
         ]));
     }

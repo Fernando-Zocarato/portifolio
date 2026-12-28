@@ -32,6 +32,7 @@ class DatabaseSeeder extends Seeder
         Project::query()->firstOrCreate(['title' => 'Conecta'], [
             'summary' => 'Plataforma de eventos gratuitos. Quem participa busca por cidade ou assunto, se inscreve e recebe um ingresso com QR code. Quem organiza publica o evento, acompanha as inscrições e confirma a entrada pelo código.',
             'technologies' => ['Laravel', 'Vue', 'TypeScript'],
+            'demo_url' => 'https://conecta-eventos.conecta-eventos.workers.dev',
             'code_url' => 'https://github.com/Fernando-Zocarato/eventos',
             'image_url' => '/images/projetos/conecta/inicio-1440.webp',
             'color' => '#c21b4b',
@@ -44,14 +45,31 @@ class DatabaseSeeder extends Seeder
             'is_demo' => true,
             'sort_order' => 0,
         ]);
+
+        Project::query()->firstOrCreate(['title' => 'Por Aí'], [
+            'summary' => 'Blog de viagens em que a foto vem primeiro. Cada relato tem galeria, comentários e o lugar marcado no mapa. No painel, quem administra escreve os relatos, aprova comentários, responde mensagens e acompanha os inscritos.',
+            'technologies' => ['Laravel', 'Blade', 'Tailwind CSS', 'MySQL'],
+            'demo_url' => 'https://por-ai-blog.conecta-eventos.workers.dev',
+            'image_url' => '/images/projetos/por-ai/inicio-1440.webp',
+            'color' => '#2c5237',
+            'gallery' => [
+                $this->screen('Início', 'inicio', 'por-ai'),
+                $this->screen('Relato', 'relato', 'por-ai'),
+                $this->screen('Mapa', 'mapa', 'por-ai'),
+                $this->screen('Todos os relatos', 'lista', 'por-ai'),
+            ],
+            'is_demo' => false,
+            'note' => 'A demonstração é só para leitura e usa textos fictícios. Fotos do Wikimedia Commons (CC BY e CC BY-SA), com a autoria em cada relato.',
+            'sort_order' => 1,
+        ]);
     }
 
-    private function screen(string $label, string $file): array
+    private function screen(string $label, string $file, string $folder = 'conecta'): array
     {
         return [
             'label' => $label,
-            'image' => "/images/projetos/conecta/{$file}-1440.webp",
-            'mobile' => "/images/projetos/conecta/{$file}-390.webp",
+            'image' => "/images/projetos/{$folder}/{$file}-1440.webp",
+            'mobile' => "/images/projetos/{$folder}/{$file}-390.webp",
         ];
     }
 }

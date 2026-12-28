@@ -87,3 +87,11 @@ docker compose up -d --build
 docker compose exec app php artisan migrate --seed
 ```
 
+## Demonstração do blog
+
+O projeto "Por Aí" aparece no portfólio com uma cópia só de leitura, sem painel nem banco. Para atualizar, com o blog aberto no computador:
+
+```
+node scripts/exportar-demo-blog.mjs http://blog-viagens.test ../blog-viagens/public https://por-ai-blog.conecta-eventos.workers.dev storage/app/demo-blog
+npx wrangler@4 deploy -c scripts/demo-blog.jsonc
+```

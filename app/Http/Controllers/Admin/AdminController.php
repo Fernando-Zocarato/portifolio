@@ -137,6 +137,7 @@ class AdminController extends Controller
             'code_url' => ['nullable', 'url', 'max:255'],
             'image_url' => ['nullable', 'string', 'max:255', self::IMAGE],
             'color' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            'note' => ['nullable', 'string', 'max:500'],
             'gallery' => ['nullable', 'string', 'max:4000'],
             'is_demo' => ['nullable', 'boolean'],
             'sort_order' => ['required', 'integer', 'min:0', 'max:9999'],
