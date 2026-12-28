@@ -39,7 +39,7 @@ class DatabaseSeeder extends Seeder
         Project::query()->firstOrCreate(['title' => 'Conecta'], [
             'summary' => 'Plataforma de eventos gratuitos. Quem participa busca por cidade ou assunto, se inscreve e recebe um ingresso com QR code. Quem organiza publica o evento, acompanha as inscrições e confirma a entrada pelo código.',
             'technologies' => ['Laravel', 'Vue', 'TypeScript'],
-            'demo_url' => 'https://conecta-eventos.conecta-eventos.workers.dev',
+            'demo_url' => 'https://conecta.fernando-zocarato.workers.dev',
             'image_url' => '/images/projetos/conecta/inicio-1440.webp',
             'color' => '#c21b4b',
             'gallery' => [
@@ -55,7 +55,7 @@ class DatabaseSeeder extends Seeder
         Project::query()->firstOrCreate(['title' => 'Por Aí'], [
             'summary' => 'Blog de viagens em que a foto vem primeiro. Cada relato tem galeria, comentários e o lugar marcado no mapa. No painel, quem administra escreve os relatos, aprova comentários, responde mensagens e acompanha os inscritos.',
             'technologies' => ['Laravel', 'Blade', 'Tailwind CSS', 'MySQL'],
-            'demo_url' => 'https://por-ai-blog.conecta-eventos.workers.dev',
+            'demo_url' => 'https://por-ai.fernando-zocarato.workers.dev',
             'image_url' => '/images/projetos/por-ai/inicio-1440.webp',
             'color' => '#2c5237',
             'gallery' => [

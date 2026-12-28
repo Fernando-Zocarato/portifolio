@@ -1,6 +1,6 @@
 {
   // Publica a cópia só de leitura do blog, gerada por exportar-demo-blog.mjs.
-  "name": "por-ai-blog",
+  "name": "por-ai",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "../storage/app/demo-blog", "not_found_handling": "404-page" },
   "workers_dev": true,

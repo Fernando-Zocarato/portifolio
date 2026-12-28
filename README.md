@@ -97,7 +97,7 @@ docker compose exec app php artisan migrate --seed
 O projeto "Por Aí" aparece no portfólio com uma cópia só de leitura, sem painel nem banco. Para atualizar, com o blog aberto no computador:
 
 ```
-node scripts/exportar-demo-blog.mjs http://blog-viagens.test ../blog-viagens/public https://por-ai-blog.conecta-eventos.workers.dev storage/app/demo-blog
+node scripts/exportar-demo-blog.mjs http://blog-viagens.test ../blog-viagens/public https://por-ai.fernando-zocarato.workers.dev storage/app/demo-blog
 npx wrangler@4 deploy -c scripts/demo-blog.jsonc
 ```
 
@@ -107,6 +107,6 @@ A versão publicada é estática: sem painel e sem formulário. Edite no painel 
 
 ```
 npm run build
-php artisan portfolio:exportar https://fernando-zocarato.conecta-eventos.workers.dev
+php artisan portfolio:exportar https://portifolio.fernando-zocarato.workers.dev
 npx wrangler@4 deploy
 ```
