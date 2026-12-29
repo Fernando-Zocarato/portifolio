@@ -167,6 +167,7 @@ main .lead { max-width: 20ch; font-size: clamp(2rem, 3.5vw, 3.5rem); line-height
 .form-note { padding: 14px 18px; border-radius: 12px; background: var(--secondary); font-weight: 600; }
 .form-note.is-error, .field-error { color: var(--destructive); }
 .field-error { display: block; margin-top: 6px; font-weight: 500; }
+.site-footer a { white-space: nowrap; }
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: var(--space); padding-block: 20px 28px; color: var(--muted-foreground); }
 
 /* Em telas largas os botões ficam ao lado do texto e sobra altura para a imagem */
