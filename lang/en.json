@@ -73,5 +73,16 @@
     "Aulas e faltas": "Classes and absences",
     "Notas": "Grades",
     "Diário de classe": "Class register",
-    "Sistema para professores registrarem aulas, faltas e notas. A tela inicial mostra as aulas do dia e o que está atrasado. O coordenador acompanha as pendências e aprova alterações de notas.": "A system for teachers to record classes, absences and grades. The home screen shows today's classes and anything overdue. Coordinators follow what is pending and approve grade changes."
+    "Sistema para professores registrarem aulas, faltas e notas. A tela inicial mostra as aulas do dia e o que está atrasado. O coordenador acompanha as pendências e aprova alterações de notas.": "A system for teachers to record classes, absences and grades. The home screen shows today's classes and anything overdue. Coordinators follow what is pending and approve grade changes.",
+    "EssenWear": "EssenWear",
+    "Categoria": "Category",
+    "Produto": "Product",
+    "Carrinho": "Cart",
+    "Loja de roupas online. Quem compra navega por categoria, escolhe o tamanho, coloca as peças no carrinho, revisa e confirma o pedido.": "An online clothing store. Shoppers browse by category, pick a size, add items to the cart, then review and confirm the order.",
+    "Carteira de Investimentos": "Investment Tracker",
+    "Ativo": "Asset",
+    "Carteira": "Holdings",
+    "Ranking": "Rankings",
+    "Consulta de ações e fundos imobiliários, com rankings de altas, baixas e volume e o gráfico de preço de cada ativo. Na carteira, cada pessoa vê como o valor investido evoluiu e como está dividido.": "Look up stocks and real estate funds, with rankings of gains, losses and volume and a price chart for each asset. In their holdings, each person sees how the invested amount has changed and how it is split.",
+    "As empresas e os preços da demonstração são inventados.": "The companies and prices in the demo are invented."
 }

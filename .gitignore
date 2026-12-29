@@ -24,7 +24,7 @@ yarn-error.log
 .env.*
 !.env.example
 
-/storage/app/demo-blog
+/storage/app/demo-*
 /.wrangler
 /scripts/.wrangler
 /storage/app/site

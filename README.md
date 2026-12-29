@@ -101,6 +101,18 @@ node scripts/exportar-demo-blog.mjs http://blog-viagens.test ../blog-viagens/pub
 npx wrangler@4 deploy -c scripts/demo-blog.jsonc
 ```
 
+## Demonstrações da loja e dos investimentos
+
+"EssenWear" e "Carteira de Investimentos" também são publicados como cópias estáticas. Informe a pasta de cada projeto no computador:
+
+```
+php scripts/demos/loja.php <pasta do projeto> https://essenwear.fernando-zocarato.workers.dev storage/app/demo-loja
+npx wrangler@4 deploy -c scripts/demo-loja.jsonc
+
+php scripts/demos/investimentos.php <pasta do projeto> https://investimentos.fernando-zocarato.workers.dev storage/app/demo-investimentos
+npx wrangler@4 deploy -c scripts/demo-investimentos.jsonc
+```
+
 ## Publicar o portfólio
 
 A versão publicada é estática: sem painel e sem formulário. Edite no painel do computador e depois rode:

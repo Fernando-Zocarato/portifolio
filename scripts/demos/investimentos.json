@@ -1,0 +1,22 @@
+[
+  ["AURO3","Aurora Energia","stock","Energia",32.48,4.12,18250300,9.8,"#1f6f78","Aurora Energia é uma empresa fictícia, criada para esta demonstração. No exemplo, ela gera e distribui energia solar e eólica para cidades do interior."],
+  ["VERD3","Verdejante Alimentos","stock","Consumo",18.9,3.35,22410800,12.4,"#8a4b2a","Verdejante Alimentos é uma empresa fictícia, criada para esta demonstração. No exemplo, ela produz grãos, farinhas e alimentos prontos."],
+  ["LUMI4","Lumina Tecnologia","stock","Tecnologia",54.1,2.87,9630400,24.6,"#3b4d8f","Lumina Tecnologia é uma empresa fictícia, criada para esta demonstração. No exemplo, ela cria programas de gestão para pequenas empresas."],
+  ["MARE3","Maré Logística","stock","Transporte",12.75,2.41,15874200,8.7,"#6b7a1f","Maré Logística é uma empresa fictícia, criada para esta demonstração. No exemplo, ela opera portos e transporte de cargas pelo litoral."],
+  ["PONT4","Banco Ponte","stock","Financeiro",27.36,1.92,41208700,7.3,"#7a3560","Banco Ponte é uma empresa fictícia, criada para esta demonstração. No exemplo, ela oferece contas, crédito e cartões para pessoas e empresas."],
+  ["CASA3","Casa Clara Construções","stock","Construção",9.84,1.15,12990100,6.9,"#2d5f3f","Casa Clara Construções é uma empresa fictícia, criada para esta demonstração. No exemplo, ela constrói prédios residenciais em cidades médias."],
+  ["RAIZ3","Raiz Saúde","stock","Saúde",41.2,0.64,6421900,18.2,"#99402f","Raiz Saúde é uma empresa fictícia, criada para esta demonstração. No exemplo, ela administra clínicas e laboratórios."],
+  ["TRIL3","Trilho Norte","stock","Transporte",22.07,-0.58,8730500,11.1,"#4a4a68","Trilho Norte é uma empresa fictícia, criada para esta demonstração. No exemplo, ela opera ferrovias de carga."],
+  ["OURO3","Ouro Fino Mineração","stock","Mineração",67.45,-1.36,28115600,5.8,"#176a8c","Ouro Fino Mineração é uma empresa fictícia, criada para esta demonstração. No exemplo, ela extrai minério e processa metais."],
+  ["FIOS4","Fios do Sul","stock","Vestuário",7.32,-2.04,10347800,13.5,"#805c12","Fios do Sul é uma empresa fictícia, criada para esta demonstração. No exemplo, ela fabrica tecidos e uniformes."],
+  ["NUVE3","Nuvem Telecom","stock","Telecomunicações",15.6,-2.79,19562300,16,"#1f6f78","Nuvem Telecom é uma empresa fictícia, criada para esta demonstração. No exemplo, ela fornece internet e telefonia."],
+  ["PAPE4","Papel Nobre","stock","Papel e celulose",36.95,-3.48,7284600,10.2,"#8a4b2a","Papel Nobre é uma empresa fictícia, criada para esta demonstração. No exemplo, ela produz papel e embalagens recicladas."],
+  ["LAJE11","Fundo Lajes Centrais","fund","Escritórios",98.4,0.42,310000,11.5,"#3b4d8f","Fundo Lajes Centrais é um fundo imobiliário fictício, criado para esta demonstração."],
+  ["GALP11","Fundo Galpões do Brasil","fund","Logística",112.35,0.85,310000,11.5,"#6b7a1f","Fundo Galpões do Brasil é um fundo imobiliário fictício, criado para esta demonstração."],
+  ["SHOP11","Fundo Passeio Shoppings","fund","Shoppings",104.9,-0.31,310000,11.5,"#7a3560","Fundo Passeio Shoppings é um fundo imobiliário fictício, criado para esta demonstração."],
+  ["HOSP11","Fundo Hospitais Unidos","fund","Saúde",87.6,0.18,310000,11.5,"#2d5f3f","Fundo Hospitais Unidos é um fundo imobiliário fictício, criado para esta demonstração."],
+  ["AGRO11","Fundo Terra Boa","fund","Agronegócio",9.72,-0.94,310000,11.5,"#99402f","Fundo Terra Boa é um fundo imobiliário fictício, criado para esta demonstração."],
+  ["RECE11","Fundo Recebíveis Prime","fund","Recebíveis",101.15,0.27,310000,11.5,"#4a4a68","Fundo Recebíveis Prime é um fundo imobiliário fictício, criado para esta demonstração."],
+  ["ORBI34","Orbit Devices","bdr","Tecnologia",58.7,1.44,540000,21.3,"#176a8c","Orbit Devices é uma empresa estrangeira fictícia, criada para esta demonstração."],
+  ["NORD34","Nordic Motors","bdr","Automóveis",43.25,-1.08,540000,21.3,"#805c12","Nordic Motors é uma empresa estrangeira fictícia, criada para esta demonstração."]
+]

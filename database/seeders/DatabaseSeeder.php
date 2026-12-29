@@ -84,6 +84,39 @@ class DatabaseSeeder extends Seeder
             'sort_order' => 2,
         ]);
 
+        Project::query()->firstOrCreate(['title' => 'EssenWear'], [
+            'summary' => 'Loja de roupas online. Quem compra navega por categoria, escolhe o tamanho, coloca as peças no carrinho, revisa e confirma o pedido.',
+            'technologies' => ['Laravel', 'Blade', 'Bootstrap', 'jQuery', 'MySQL'],
+            'demo_url' => 'https://essenwear.fernando-zocarato.workers.dev',
+            'image_url' => '/images/projetos/essenwear/inicio-1440.webp',
+            'color' => '#262d3d',
+            'gallery' => [
+                $this->screen('Início', 'inicio', 'essenwear'),
+                $this->screen('Categoria', 'categoria', 'essenwear'),
+                $this->screen('Produto', 'produto', 'essenwear'),
+                $this->screen('Carrinho', 'carrinho', 'essenwear'),
+            ],
+            'is_demo' => true,
+            'sort_order' => 3,
+        ]);
+
+        Project::query()->firstOrCreate(['title' => 'Carteira de Investimentos'], [
+            'summary' => 'Consulta de ações e fundos imobiliários, com rankings de altas, baixas e volume e o gráfico de preço de cada ativo. Na carteira, cada pessoa vê como o valor investido evoluiu e como está dividido.',
+            'technologies' => ['Laravel', 'Blade', 'Bootstrap', 'jQuery', 'ECharts', 'MySQL'],
+            'demo_url' => 'https://investimentos.fernando-zocarato.workers.dev',
+            'image_url' => '/images/projetos/investimentos/inicio-1440.webp',
+            'color' => '#176c6e',
+            'gallery' => [
+                $this->screen('Início', 'inicio', 'investimentos'),
+                $this->screen('Ativo', 'ativo', 'investimentos'),
+                $this->screen('Carteira', 'carteira', 'investimentos'),
+                $this->screen('Ranking', 'ranking', 'investimentos'),
+            ],
+            'is_demo' => true,
+            'note' => 'As empresas e os preços da demonstração são inventados.',
+            'sort_order' => 4,
+        ]);
+
         // Sistemas internos: sem imagem nem link, aparecem junto da experiência.
         foreach ([
             ['Área do Aluno', 'Portal de matrícula, consultas acadêmicas, documentos e informações financeiras. Crio funcionalidades, faço integrações e melhoro o desempenho.', ['PHP', 'Laravel', 'JavaScript', 'SQL Server']],

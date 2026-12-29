@@ -1,0 +1,8 @@
+{
+  // Publica a cópia só de leitura da loja, gerada por demos/loja.php.
+  "name": "essenwear",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "../storage/app/demo-loja", "not_found_handling": "404-page" },
+  "workers_dev": true,
+  "preview_urls": false
+}

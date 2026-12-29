@@ -124,7 +124,7 @@ main .lead { max-width: 20ch; font-size: clamp(2rem, 3.5vw, 3.5rem); line-height
 .projects { margin-top: var(--space); scroll-margin-top: 28px; }
 .projects-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-bottom: 14px; }
 .project-picker { display: none; gap: 24px; }
-.project-picker button { min-height: 44px; color: var(--muted-foreground); font-weight: 600; text-underline-offset: 7px; text-decoration-thickness: 2px; transition: color .18s; }
+.project-picker button { min-height: 44px; white-space: nowrap; color: var(--muted-foreground); font-weight: 600; text-underline-offset: 7px; text-decoration-thickness: 2px; transition: color .18s; }
 .project-picker button:hover, .project-picker button[aria-pressed="true"] { color: var(--foreground); }
 .project-picker button[aria-pressed="true"] { text-decoration-line: underline; }
 .deck { display: grid; gap: 72px; }
@@ -176,6 +176,11 @@ main .lead { max-width: 20ch; font-size: clamp(2rem, 3.5vw, 3.5rem); line-height
     .is-pinned .project-text > * { grid-column: 1; }
     .is-pinned .project-text > .screen-tabs { grid-column: 1 / -1; }
     .is-pinned .project-text > .project-links { grid-area: 2 / 2 / span 3; flex-direction: column; margin-top: 0; }
+}
+/* Em telas menores os nomes dos projetos continuam em uma linha só */
+@media (max-width: 1279px) {
+    .projects-head { row-gap: 0; }
+    .project-picker { gap: 16px; font-size: 1rem; }
 }
 @media (max-width: 959px) {
     .page { grid-template-columns: minmax(0, 1fr); gap: 0; }

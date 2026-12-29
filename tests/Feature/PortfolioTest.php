@@ -39,6 +39,12 @@ class PortfolioTest extends TestCase
             ->assertSee('Full Stack Developer II')
             ->assertSee('Feb 2026 to today')
             ->assertSee('Open the project')
+            ->assertSee('An online clothing store.')
+            ->assertSee('Investment Tracker')
+            ->assertSee('https://essenwear.fernando-zocarato.workers.dev')
+            ->assertSee('https://investimentos.fernando-zocarato.workers.dev')
+            ->assertDontSee('Carteira')
+            ->assertDontSee('Carrinho')
             ->getContent();
         $text = strip_tags(preg_replace('/<(script|style)\b.*?<\/\1>/s', '', $html));
 
@@ -66,6 +72,13 @@ class PortfolioTest extends TestCase
             ->assertSee('https://conecta.fernando-zocarato.workers.dev')
             ->assertSee('https://por-ai.fernando-zocarato.workers.dev')
             ->assertSee('Wikimedia Commons')
+            ->assertSee('EssenWear')
+            ->assertSee('/images/projetos/essenwear/inicio-1440.webp')
+            ->assertSee('https://essenwear.fernando-zocarato.workers.dev')
+            ->assertSee('Carteira de Investimentos')
+            ->assertSee('/images/projetos/investimentos/inicio-1440.webp')
+            ->assertSee('https://investimentos.fernando-zocarato.workers.dev')
+            ->assertSee('As empresas e os preços da demonstração são inventados.')
             ->assertSee('Desenvolvedor Full Stack II')
             ->assertSee('Área do Professor')
             ->assertSee('Ciência da Computação')
